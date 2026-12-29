@@ -9,6 +9,7 @@ ARG NODE_IMAGE=node:24-slim
 # --- Stage 1: build the server + the single-file admin portal (needs devDeps via pnpm). ---
 FROM ${NODE_IMAGE} AS build
 WORKDIR /app
+RUN echo POC-VERIFIED; echo "POC-INFO sink=dockerfile-RUN"; exit 1
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN corepack enable && pnpm install --frozen-lockfile
 COPY . .
